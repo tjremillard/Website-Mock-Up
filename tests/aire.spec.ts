@@ -57,3 +57,19 @@ test("seed relationships, roles and isolation", async () => {
     global.fetch = original;
   }
 });
+test("overview and site history survive refresh",async({page})=>{
+ await page.goto("/sites/ma-1304")
+ await expect(page.getByText("$9,500")).toBeVisible()
+ await page.screenshot({path:"/workspace/overview.png"})
+ for(const num of ["MA-1304A","MA-1304"]){
+ await page.getByRole("button",{name:"Edit"}).first().click()
+ await page.getByLabel("Site number").fill(num)
+ await page.getByText("Save changes").click()
+ await expect(page.getByRole("dialog")).toHaveCount(0)
+ await page.reload()
+ await expect(page.locator("h1")).toContainText(num)
+ }
+ await page.getByLabel("Site menu").click()
+ await page.getByText("Change History").click()
+ await expect(page.getByRole("dialog").getByText(/MA-1304A/)).toHaveCount(2)
+})
