@@ -82,3 +82,21 @@
 .aire .wrap{padding-inline:2.5%}.aire .org,.aire .assignee{display:none}.aire .overview,.aire .splitA{grid-template-columns:1fr}.aire .metrics i{display:none}.aire .access{flex-direction:row}.aire .image{min-height:112px}.aire .access .pad{flex:1.5}.aire nav{gap:18px}}
 @media(max-width:680px){
 .aire .product,.aire .avatar,.aire .top b:last-child,.aire nav svg{display:none}.aire .metrics,.aire .pair{grid-template-columns:1fr 1fr;row-gap:12px}.aire .overview,.aire .pair,.aire .splitA{grid-template-columns:minmax(0,1fr)}.aire .identity,.aire .obligation,.aire .access .pad{flex-wrap:wrap}.aire .identity .grow,.aire .obligation .grow{flex-basis:78%}.aire .access{flex-direction:column}.aire nav{gap:12px}.aire nav button{font-size:12px}.aire .toast{width:90%}}
+.aire .wrapA{flex-wrap:wrap}
+.aire .scroll{overflow:auto}
+.aire .leaseRow{display:grid;grid-template-columns:1.25fr 1fr .85fr 1fr 1.4fr .75fr 18px;align-items:center;gap:12px;text-align:left;padding:14px 20px;width:100%;min-width:880px;border-top:1px solid var(--rule);color:var(--ink);border-radius:0;justify-items:start}
+.aire .leaseRow b{color:var(--blue);font-size:14px}
+.aire .inset,.aire .headA,.aire th{background:#f7f9fd}
+.aire .headA,.aire th{font-size:12px;color:var(--sub);font-weight:570}
+.aire header select,.aire .row>select{width:auto;max-width:100%}
+.aire table{border-collapse:collapse;width:100%;font-size:13px;min-width:780px}
+.aire th,.aire td{padding:13px 16px;text-align:left;border-block:1px solid var(--rule);max-width:300px}
+.aire td button{justify-content:start}
+.aire .searchBox{display:flex;align-items:center;gap:7px;border:1px solid #ced7e3;border-radius:7px;padding-left:10px;color:var(--sub);flex:1;min-width:160px;background:white}
+.aire .searchBox input[type=search]{border:0;padding-left:0}
+.aire .seg{display:flex;gap:5px;flex-wrap:wrap}
+.aire .seg button{padding:7px 10px;color:var(--sub)}
+.aire .seg button[aria-pressed=true]{background:#e9f1ff;color:#104fb5}
+.aire .checkA{display:flex;align-items:center;gap:7px}
+.aire .checkA input{margin:0!important}
+.aire .danger{color:#b12b30}

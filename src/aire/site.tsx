@@ -1,4 +1,6 @@
 "use client"
+import {Contacts} from "./contacts"
+import {Leases} from "./leases"
 import {useEffect,useState,useRef,type ReactNode} from "react"
 import {Layers,LayoutDashboard,Users,FolderOpen,Activity,ContactRound,ChevronDown,Plus,MapPin,History,RotateCcw,Download,Building2,DollarSign,Ticket,BriefcaseBusiness,ChevronRight,Pencil,Phone,Eye,Ellipsis,RadioTower,CheckCircle2} from "lucide-react"
 import {load,authorize,audit,persist,type Files,fileData} from "./store"
@@ -59,7 +61,7 @@ export default function Site(){
  <nav>{["Overview","Tenants","Documents","Activity","Contacts"].map((tab,i)=>{const Icon=tabs[i];return <button aria-current={r.tab===tab?"page":undefined} key={tab} onClick={()=>go({tab})}><Icon/>{tab}</button>})}</nav>
  </div></div>
  <div className="wrap bodyA">{err&&!modals.length&&<div role="alert" className="error">{err}</div>}
- {r.tab==="Overview"?<Overview/>:<Initial/>}</div>
+ {r.tab==="Overview"?<Overview/>:r.tab==="Tenants"?<Leases/>:r.tab==="Contacts"?<Contacts/>:<Initial/>}</div>
  {modals.map((modal,i)=><Dialog key={i} modal={modal}/>)}{toast&&<div role="status" className="toast"><CheckCircle2/>{toast.message}{toast.view&&<button onClick={()=>{go(toast.view!);note(undefined)}}>View activity</button>}</div>}
  </main></Context.Provider>
 }
